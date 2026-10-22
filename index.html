@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Community of India — Vision & Partnership Deck</title>
+  <meta name="description" content="YCI helps young people move from learning skills to proving what they can do — by building real things, working with real people, and creating real opportunities before they graduate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'oc-orange': '#FF6B2C',
+            'oc-orange2': '#F4511E',
+            'oc-light': '#FFF1E8',
+            'oc-muted': '#FFD2BB',
+            'oc-warm': '#FAF9F6',
+            'oc-dark': '#151515',
+            'oc-dark2': '#202020',
+            'oc-ink': '#171717',
+            'oc-ink2': '#666666',
+            'oc-border': '#EAE6E2',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans bg-[#151515] overflow-hidden select-none">
+
+  <!-- Progress Bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#FF6B2C] to-[#F4511E] z-50 transition-all duration-500 ease-out" style="width:5%"></div>
+
+  <!-- Presentation Shell -->
+  <div id="presentation-shell" class="fixed inset-0 flex flex-col">
+
+    <!-- Slide Canvas -->
+    <div id="slide-canvas" class="flex-1 relative overflow-hidden">
+      <div id="slides-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="relative z-40 flex items-center justify-between px-6 py-3 bg-[#151515]/95 backdrop-blur-sm border-t border-white/5">
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5">
+            <circle cx="12" cy="12" r="3" fill="#FF6B2C"/>
+            <path d="M12 2 L20 8 L17 18 L7 18 L4 8 Z" stroke="#FF6B2C" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <span class="text-white/60 text-xs font-medium tracking-wider hidden sm:block">YCI</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-prev" aria-label="Previous slide" class="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="flex items-center gap-1.5 px-2 sm:px-3">
+          <span id="slide-current" class="text-white text-sm font-semibold tabular-nums">1</span>
+          <span class="text-white/30 text-sm">/</span>
+          <span id="slide-total" class="text-white/40 text-sm tabular-nums">20</span>
+        </div>
+        <button id="btn-next" aria-label="Next slide" class="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button id="btn-help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts" class="w-9 h-9 sm:w-8 sm:h-8 hidden sm:flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+        </button>
+        <button id="btn-overview" aria-label="Slide overview (O)" title="Overview (O)" class="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button id="btn-fullscreen" aria-label="Toggle fullscreen (F)" title="Fullscreen (F)" class="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Slide Overview Modal -->
+  <div id="overview-modal" class="fixed inset-0 z-50 bg-[#151515]/98 backdrop-blur-lg hidden overflow-auto py-10 px-4 sm:py-16 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between mb-6 sm:mb-10">
+        <h2 class="text-white text-xl sm:text-2xl font-bold">All Slides</h2>
+        <button id="btn-close-overview" aria-label="Close overview" class="w-10 h-10 flex items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="help-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
+    <div class="bg-[#1A1A1A] border border-white/10 rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-white text-lg font-bold">Keyboard Shortcuts</h3>
+        <button id="btn-close-help" class="w-8 h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">→ / Space</kbd>
+          <span class="text-white/50 text-sm">Next slide</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">←</kbd>
+          <span class="text-white/50 text-sm">Previous slide</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">Home</kbd>
+          <span class="text-white/50 text-sm">First slide</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">End</kbd>
+          <span class="text-white/50 text-sm">Last slide</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">O</kbd>
+          <span class="text-white/50 text-sm">Slide overview</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">F</kbd>
+          <span class="text-white/50 text-sm">Toggle fullscreen</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <kbd class="bg-white/10 text-white/70 text-xs font-mono px-2 py-1 rounded border border-white/15">Esc</kbd>
+          <span class="text-white/50 text-sm">Close / Exit</span>
+        </div>
+      </div>
+      <p class="text-white/25 text-xs mt-6">Swipe left/right on touch devices to navigate.</p>
+    </div>
+    </div>
+  </div>
+
+  <script src="slides.js"></script>
+  <script src="presentation.js"></script>
+</body>
+</html>
