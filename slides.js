@@ -1273,7 +1273,410 @@ const YCI_SLIDES = [
   },
 
   /* ============================================
-     SLIDE 20 — CLOSING / CALL TO ACTION
+     SLIDE 20 — AI SKOOL: REAL NUMBERS
+  ============================================ */
+  {
+    id: 'ai-skool-numbers',
+    title: 'AI Skool — Plan on Real Numbers',
+    shortTitle: 'AI Skool: Numbers',
+    bgClass: 'slide-light',
+    render: () => `
+      <div class="slide-inner" style="background:#FAF9F6">
+        <div class="section-label animate-up">AI Skool · Launch Event</div>
+        <h2 class="animate-up delay-1 font-bold text-[#171717] leading-tight mb-2" style="font-size:clamp(17px,2.4vw,32px)">
+          One-day buildathon: <span style="color:#FF6B2C">plan on real numbers.</span>
+        </h2>
+        <p class="animate-up delay-2 text-[#666] mb-4 max-w-3xl" style="font-size:clamp(10.5px,1.15vw,14px)">
+          Free events usually lose a large share of registrants on the day, so targeting <strong>150+ registrations</strong> ensures roughly <strong>60–70+ students</strong> show up.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 flex-1 animate-up delay-2">
+          ${[
+            {
+              metric:'150+ Target + Waitlist', label:'Registrations', icon:'clipboard',
+              desc:'Target 150+ registrations and maintain a waitlist so day-of dropouts and cancellations are covered.'
+            },
+            {
+              metric:'60–70 Students (~16 Teams)', label:'Attendance Target', icon:'users',
+              desc:'Plan operations, seating, and lunch for 60–70 actual attendees forming roughly 16 teams of 4.'
+            },
+            {
+              metric:'5–6 Real Problems', label:'Client Challenges', icon:'building',
+              desc:'Assign 3 teams to each problem statement so every participating client sees three distinct approaches.'
+            },
+            {
+              metric:'6–8 Mentors', label:'Technical Guidance', icon:'compass',
+              desc:'Recruit 6–8 active mentors — roughly one mentor dedicated per two student teams.'
+            },
+            {
+              metric:'Curated Team Placement', label:'Selection Application', icon:'target',
+              desc:'Short application (college, year, skill level, "why do you want to build?") to mix beginners and experienced builders rather than first-come-first-served.'
+            },
+          ].map((item, i) => `
+            <div class="bg-white rounded-xl p-4 border border-[#EAE6E2] hover:border-[#FF6B2C]/50 transition-all flex flex-col gap-2 ${i === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-bold uppercase tracking-widest text-[#FF6B2C]">${item.label}</span>
+                <div class="w-7 h-7 rounded-md bg-[#FF6B2C]/10 text-[#FF6B2C] flex items-center justify-center">
+                  ${icon(item.icon, 'w-3.5 h-3.5')}
+                </div>
+              </div>
+              <div class="font-black text-[#171717]" style="font-size:clamp(14px,1.5vw,20px)">${item.metric}</div>
+              <p class="text-[#666] leading-relaxed" style="font-size:clamp(9.5px,1vw,12.5px)">${item.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `
+  },
+
+  /* ============================================
+     SLIDE 21 — AI SKOOL: SPEAKER STRATEGY
+  ============================================ */
+  {
+    id: 'ai-skool-speaker',
+    title: 'AI Skool — The Speaker Question',
+    shortTitle: 'AI Skool: Speaker',
+    bgClass: 'slide-dark',
+    render: () => `
+      <div class="slide-inner" style="background:#151515">
+        <div class="section-label animate-up">AI Skool · Speaker Strategy</div>
+        <h2 class="animate-up delay-1 font-bold text-white leading-tight mb-2" style="font-size:clamp(17px,2.4vw,32px)">
+          Use a speaker as a <span style="color:#FF6B2C">hook and mentor</span> — not a celebrity keynote.
+        </h2>
+        <p class="animate-up delay-2 text-white/55 mb-3 max-w-3xl" style="font-size:clamp(10px,1.1vw,13.5px)">
+          For a first event with 150+ registrations, a familiar name helps sign-ups but does little for the build — and the build is what you'll be remembered for.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 animate-up delay-2">
+          <div class="rounded-xl p-4 flex flex-col gap-2" style="background:rgba(255,107,44,0.08);border:1px solid rgba(255,107,44,0.3)">
+            <div class="text-[10px] font-bold tracking-widest uppercase text-[#FF6B2C] pb-2 border-b border-[#FF6B2C]/20">Do This</div>
+            ${[
+              'One speaker, 20 minutes max at the very start — pick someone who has shipped an AI product or built a company (students believe a builder more than a name).',
+              'Have them walk the room as a mentor and sit on the final judging panel — far more value than the talk alone.',
+              'A local founder from Nagpur or Vidarbha works well: students see you can build here without moving to a metro, which is the YCI promise.',
+              'Add someone from IIM Nagpur (faculty, incubator, or alumni) on the panel for credibility with both students and clients.'
+            ].map(item => `
+              <div class="flex items-start gap-2 py-1">
+                <div class="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] flex-shrink-0 mt-1.5"></div>
+                <span class="text-white/85 leading-relaxed" style="font-size:clamp(9.5px,1vw,12px)">${item}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="rounded-xl p-4 flex flex-col gap-2" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)">
+              <div class="text-[10px] font-bold tracking-widest uppercase text-white/60 pb-2 border-b border-white/10">Avoid</div>
+              ${[
+                'Paying an honorarium or flying someone in — for a first event, spend that budget on lunch and a good venue.',
+                'Building the marketing around one name — if they cancel, you lose your pitch. The event must stand without them; choose a backup speaker as well.'
+              ].map(item => `
+                <div class="flex items-start gap-2 py-1">
+                  <div class="w-1.5 h-1.5 rounded-full bg-white/40 flex-shrink-0 mt-1.5"></div>
+                  <span class="text-white/70 leading-relaxed" style="font-size:clamp(9.5px,1vw,12px)">${item}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="rounded-xl p-4 flex-1 flex flex-col justify-center" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)">
+              <div class="text-[9.5px] font-bold tracking-widest uppercase text-[#FF6B2C] mb-1.5 flex items-center gap-1.5">
+                ${icon('messageSquare', 'w-3.5 h-3.5')} How To Ask
+              </div>
+              <p class="text-white/85 italic leading-relaxed" style="font-size:clamp(9.5px,1vw,12px)">
+                "You'll meet about 70 builders from several Nagpur colleges. 20-minute opener, then mentor and judge. We handle logistics, and you get the recording and credit."
+              </p>
+              <p class="text-white/50 mt-1.5" style="font-size:clamp(8.5px,0.9vw,11px)">
+                Mention that the day ends with real client demos — builders accept this invitation more readily than "give a keynote."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ============================================
+     SLIDE 22 — AI SKOOL: RUN OF SHOW
+  ============================================ */
+  {
+    id: 'ai-skool-schedule',
+    title: 'AI Skool — Run of Show',
+    shortTitle: 'AI Skool: Schedule',
+    bgClass: 'slide-white',
+    render: () => `
+      <div class="slide-inner" style="background:#fff">
+        <div class="section-label animate-up">AI Skool · Run of Show</div>
+        <h2 class="animate-up delay-1 font-bold text-[#171717] leading-tight mb-3" style="font-size:clamp(17px,2.4vw,30px)">
+          One-day schedule: <span style="color:#FF6B2C">8:30 AM – 5:45 PM.</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 animate-up delay-2">
+          ${[
+            [
+              ['8:30', 'Check-in (allow time for campus entry formalities)'],
+              ['9:15', 'Welcome, rules, rubric (10 min)'],
+              ['9:30', 'Speaker opener (20 min)'],
+              ['10:00', 'Clients pitch their problems (3 min each); teams choose'],
+              ['10:30', 'Clean start: new empty repo, build sprint 1'],
+              ['11:45', 'Mentor scope check (5 min per team)'],
+              ['1:00', 'Lunch'],
+            ],
+            [
+              ['1:45', 'Twist: each client adds a surprise requirement; sprint 2'],
+              ['3:30', 'Break-it round: teams swap and attack each other\'s agents'],
+              ['4:00', 'Parallel demos: each client judges their 3 teams in a separate room or corner'],
+              ['4:45', 'Finale: best team per client, plus a wildcard, demo on stage (4 min each)'],
+              ['5:15', 'Winners, announcement of AI Skool, application link'],
+              ['5:45', 'Close and photos'],
+            ]
+          ].map(col => `
+            <div class="rounded-xl border border-[#EAE6E2] bg-[#FAF9F6] p-3 flex flex-col justify-between">
+              ${col.map(([time, segment]) => `
+                <div class="flex items-start gap-3 py-1.5 border-b border-[#EAE6E2] last:border-0">
+                  <span class="font-bold text-[#FF6B2C] tabular-nums flex-shrink-0 w-11" style="font-size:clamp(10px,1vw,12.5px)">${time}</span>
+                  <span class="text-[#171717] font-medium leading-snug" style="font-size:clamp(9.5px,1vw,12.5px)">${segment}</span>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="animate-up delay-3 mt-3 p-3 rounded-xl flex items-start gap-2.5" style="background:#FFF1E8;border:1px solid #FFD2BB">
+          <div class="text-[#FF6B2C] mt-0.5">${icon('info', 'w-4 h-4')}</div>
+          <p class="text-[#555]" style="font-size:clamp(9.5px,1vw,12px)">
+            <strong class="text-[#171717]">Why parallel demos:</strong> Sixteen 3-minute demos in one room would take close to an hour and bore everyone. Splitting by client keeps the energy up, and only the best 5–6 reach the stage.
+          </p>
+        </div>
+      </div>
+    `
+  },
+
+  /* ============================================
+     SLIDE 23 — AI SKOOL: RULES & PRIZES
+  ============================================ */
+  {
+    id: 'ai-skool-rules-prizes',
+    title: 'AI Skool — Rules & Prizes',
+    shortTitle: 'AI Skool: Rules',
+    bgClass: 'slide-light',
+    render: () => `
+      <div class="slide-inner" style="background:#FAF9F6">
+        <div class="section-label animate-up">AI Skool · Rules &amp; Incentives</div>
+        <h2 class="animate-up delay-1 font-bold text-[#171717] leading-tight mb-4" style="font-size:clamp(17px,2.4vw,32px)">
+          Rules that make it credible. <span style="color:#FF6B2C">Prizes without much budget.</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 animate-up delay-2">
+          <div class="bg-white rounded-xl p-4 border border-[#EAE6E2] flex flex-col gap-2.5">
+            <div class="flex items-center gap-2 pb-2 border-b border-[#EAE6E2]">
+              <div class="w-7 h-7 rounded-md bg-[#FF6B2C]/10 text-[#FF6B2C] flex items-center justify-center">
+                ${icon('shield', 'w-4 h-4')}
+              </div>
+              <span class="font-bold text-[#171717] text-sm">Rules That Make It Credible</span>
+            </div>
+            ${[
+              ['Clean start', 'Repos are created at 10:30 and commit history is checked, so nobody arrives with a finished project.'],
+              ['Problems released early', 'Share the problem list 2–3 days before so teams can think about it, with no building until the start. Teams pick on the day.'],
+              ['AI tools allowed', 'Judge on whether it works live, whether the client would use it, how it held up in the break-it round, and whether the team can explain and change what they built.'],
+              ['Dummy or public data only', 'Include a short confidentiality note signed by clients, consistent with the YCI deck.']
+            ].map(([title, desc]) => `
+              <div class="flex items-start gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] flex-shrink-0 mt-1.5"></div>
+                <div>
+                  <div class="font-bold text-[#171717]" style="font-size:clamp(10.5px,1.1vw,13px)">${title}</div>
+                  <div class="text-[#666] leading-relaxed" style="font-size:clamp(9px,0.95vw,11.5px)">${desc}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="rounded-xl p-4 flex flex-col gap-2.5" style="background:#FFF1E8;border:1px solid #FFD2BB">
+            <div class="flex items-center gap-2 pb-2 border-b border-[#FFD2BB]">
+              <div class="w-7 h-7 rounded-md bg-[#FF6B2C] text-white flex items-center justify-center">
+                ${icon('star', 'w-4 h-4')}
+              </div>
+              <span class="font-bold text-[#171717] text-sm">Prizes Without Much Budget</span>
+            </div>
+            ${[
+              ['Fellowship seats in AI Skool', 'Awarded to winners and standout teams — your strongest prize because it is the real thing and costs nothing extra.'],
+              ['Client follow-ups', 'A pilot, an introduction, or an internship conversation, where the client agrees in advance.'],
+              ['Tool credits or licenses', 'Provided if you can secure a tool or compute sponsor.'],
+              ['Small cash prizes', 'Offered only if a sponsor covers them.']
+            ].map(([title, desc]) => `
+              <div class="flex items-start gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] flex-shrink-0 mt-1.5"></div>
+                <div>
+                  <div class="font-bold text-[#171717]" style="font-size:clamp(10.5px,1.1vw,13px)">${title}</div>
+                  <div class="text-[#555] leading-relaxed" style="font-size:clamp(9px,0.95vw,11.5px)">${desc}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ============================================
+     SLIDE 24 — AI SKOOL: EXECUTION & SUCCESS
+  ============================================ */
+  {
+    id: 'ai-skool-ops',
+    title: 'AI Skool — Operations & Success',
+    shortTitle: 'AI Skool: Ops',
+    bgClass: 'slide-white',
+    render: () => `
+      <div class="slide-inner" style="background:#fff">
+        <div class="section-label animate-up">AI Skool · Execution &amp; Goals</div>
+        <h2 class="animate-up delay-1 font-bold text-[#171717] leading-tight mb-3" style="font-size:clamp(17px,2.4vw,30px)">
+          Getting to 150+ registrations, <span style="color:#FF6B2C">4-person core team &amp; success targets.</span>
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 flex-1 animate-up delay-2">
+          <!-- Registrations -->
+          <div class="rounded-xl p-3.5 border border-[#EAE6E2] bg-[#FAF9F6] flex flex-col gap-1.5">
+            <div class="text-[9.5px] font-bold uppercase tracking-widest text-[#FF6B2C] mb-1">Getting to 150+ Registrations</div>
+            ${[
+              ['Coordinators are your channel:', 'Target 10–15 registrants each via unique links + live college leaderboard.'],
+              ['Beginner-friendly message:', 'No AI experience needed, mixed teams, free tools.'],
+              ['Promo assets:', 'Short client problem reels, speaker post, and "spots left" countdown.'],
+              ['Exam calendars:', 'Check college schedules first. Sat Feb 6 gives ~7 weeks (comfortable); Sat Jan 30 is tight.']
+            ].map(([k, v]) => `
+              <div class="py-1 border-b border-[#EAE6E2] last:border-0" style="font-size:clamp(9px,0.92vw,11.5px)">
+                <strong class="text-[#171717]">${k}</strong> <span class="text-[#666]">${v}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Core Team -->
+          <div class="rounded-xl p-3.5 border border-[#EAE6E2] bg-[#FAF9F6] flex flex-col gap-1.5">
+            <div class="text-[9.5px] font-bold uppercase tracking-widest text-[#FF6B2C] mb-1">Four-Person Core Team</div>
+            ${[
+              ['1. Clients & Mentors Lead:', 'Secures 5–6 problems, 6–8 mentors, and the speaker.'],
+              ['2. Registration & Colleges Lead:', 'Manages coordinators, form, selection, waitlist, and reminders.'],
+              ['3. Venue & Operations Lead:', 'IIM Nagpur approval, entry list, Wi-Fi, lunch, seating, and printouts.'],
+              ['4. Content & Judging Lead:', 'Rubric, scoring sheets, social media coverage, and post-event showcase.']
+            ].map(([k, v]) => `
+              <div class="py-1 border-b border-[#EAE6E2] last:border-0" style="font-size:clamp(9px,0.92vw,11.5px)">
+                <strong class="text-[#171717]">${k}</strong> <span class="text-[#666]">${v}</span>
+              </div>
+            `).join('')}
+            <div class="mt-auto p-2 rounded-lg text-[9px] font-semibold text-[#171717]" style="background:#FFF1E8;border:1px solid #FFD2BB">
+              Critical path: Start IIM Nagpur venue approval this week (ask which student club or incubator sponsors outside events).
+            </div>
+          </div>
+
+          <!-- Success Metrics -->
+          <div class="rounded-xl p-3.5 border border-[#333] bg-[#171717] text-white flex flex-col gap-2">
+            <div class="text-[9.5px] font-bold uppercase tracking-widest text-[#FF6B2C] mb-1">What Success Looks Like</div>
+            ${[
+              '60+ students actually attend',
+              'At least 70% of teams have a working demo',
+              '5–6 clients say they\'d work with YCI again',
+              '30+ attendees apply for AI Skool',
+              'Photos, video, and 3–4 short case notes captured to market the cohort'
+            ].map(s => `
+              <div class="flex items-start gap-2 py-1 border-b border-white/10 last:border-0">
+                <div class="text-[#FF6B2C] mt-0.5">${icon('check', 'w-3.5 h-3.5')}</div>
+                <span class="text-white/85" style="font-size:clamp(9.5px,0.95vw,12px)">${s}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ============================================
+     SLIDE 25 — AI SKOOL: WHAT WE HAVE TO FIND
+  ============================================ */
+  {
+    id: 'ai-skool-sourcing',
+    title: 'AI Skool — Key Roles & Sponsors to Secure',
+    shortTitle: 'AI Skool: Sourcing',
+    bgClass: 'slide-dark',
+    render: () => `
+      <div class="slide-inner justify-between" style="background:#151515">
+        <div>
+          <div class="section-label animate-up">AI Skool · Sourcing Plan</div>
+          <h2 class="animate-up delay-1 font-bold text-white leading-tight mb-2" style="font-size:clamp(17px,2.4vw,32px)">
+            What we have to find to <span style="color:#FF6B2C">make the event happen.</span>
+          </h2>
+          <p class="animate-up delay-2 text-white/55 mb-4 max-w-3xl" style="font-size:clamp(10px,1.1vw,13.5px)">
+            Four core pillars to lock in ahead of launch — focused on builders, practical mentorship, and zero-waste sponsorship.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1 items-stretch animate-up delay-2">
+          ${[
+            {
+              n:'01', icon:'user', title:'A Speaker (+ Backup)',
+              items:[
+                'Local founder from Nagpur or Vidarbha who has shipped an AI product or built a company',
+                '20-minute opener, then stays to mentor teams and sit on the judging panel',
+                'Zero honorarium / travel spend — pitch the builder audience & recording',
+                'Lock in 1 backup speaker in case of last-minute cancellation'
+              ]
+            },
+            {
+              n:'02', icon:'compass', title:'Mentors & Judges',
+              items:[
+                '6–8 active technical mentors (~1 per 2 teams) for sprint scope checks & debugging',
+                'IIM Nagpur faculty, incubator lead, or alumni for the judging panel',
+                'Practitioners who can evaluate live demos, architecture, and usability',
+                '5–6 client representatives to pitch problems and judge their 3 assigned teams'
+              ]
+            },
+            {
+              n:'03', icon:'star', title:'Prize Sponsors',
+              items:[
+                'AI tool credits, API grants, or software licenses for winning teams',
+                'Small cash prize pool only if covered by an external sponsor',
+                'Client-backed follow-ups: pilot projects, intros, or internship interviews',
+                'Core non-cash prize: AI Skool fellowship seats for winners & standout teams'
+              ]
+            },
+            {
+              n:'04', icon:'handshake', title:'Event Sponsors',
+              items:[
+                'Venue partner at IIM Nagpur (student club or incubator sponsorship)',
+                'Food & beverage sponsor to cover lunch for ~70+ attendees & mentors',
+                'Operations & print sponsor for badges, rubrics, banners, and basic swag',
+                'In-return value: direct developer mindshare, campus visibility, and demo showcase'
+              ]
+            },
+          ].map(card => `
+            <div class="rounded-xl p-4 flex flex-col gap-2.5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)">
+              <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                <span class="text-[#FF6B2C] font-black text-xs tracking-widest">${card.n}</span>
+                <div class="w-7 h-7 rounded-md bg-[#FF6B2C]/15 text-[#FF6B2C] flex items-center justify-center">
+                  ${icon(card.icon, 'w-4 h-4')}
+                </div>
+              </div>
+              <div class="font-bold text-white" style="font-size:clamp(12px,1.25vw,15px)">${card.title}</div>
+              <div class="flex flex-col gap-1.5 flex-1">
+                ${card.items.map(it => `
+                  <div class="flex items-start gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] flex-shrink-0 mt-1.5"></div>
+                    <span class="text-white/70 leading-relaxed" style="font-size:clamp(8.5px,0.9vw,11.5px)">${it}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="animate-up delay-3 mt-4 p-3.5 rounded-xl flex items-center gap-3" style="background:rgba(255,107,44,0.1);border:1px solid rgba(255,107,44,0.3)">
+          <div class="text-[#FF6B2C]">${icon('flag', 'w-4 h-4')}</div>
+          <p class="text-white/85" style="font-size:clamp(9.5px,1vw,12.5px)">
+            <strong>Immediate Priority:</strong> Start IIM Nagpur venue approval this week — every speaker, mentor, and sponsor outreach depends on locking the event date.
+          </p>
+        </div>
+      </div>
+    `
+  },
+
+  /* ============================================
+     SLIDE 26 — CLOSING / CALL TO ACTION
   ============================================ */
   {
     id: 'vision-cta',

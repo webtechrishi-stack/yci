@@ -22,6 +22,7 @@
   const btnOverview    = document.getElementById('btn-overview');
   const btnFullscreen  = document.getElementById('btn-fullscreen');
   const btnHelp        = document.getElementById('btn-help');
+  const btnAiSkool     = document.getElementById('btn-ai-skool');
   const overviewModal  = document.getElementById('overview-modal');
   const overviewGrid   = document.getElementById('overview-grid');
   const btnCloseOverview = document.getElementById('btn-close-overview');
@@ -111,6 +112,14 @@
     btnPrev.disabled = currentSlide === 0;
     btnPrev.style.opacity = currentSlide === 0 ? '0.3' : '';
     btnPrev.style.cursor = currentSlide === 0 ? 'not-allowed' : '';
+
+    if (btnAiSkool) {
+      const inAiSkool = (YCI_SLIDES[currentSlide]?.id || '').startsWith('ai-skool-');
+      btnAiSkool.classList.toggle('bg-[#FF6B2C]', inAiSkool);
+      btnAiSkool.classList.toggle('text-white', inAiSkool);
+      btnAiSkool.classList.toggle('bg-[#FF6B2C]/10', !inAiSkool);
+      btnAiSkool.classList.toggle('text-[#FF6B2C]', !inAiSkool);
+    }
   }
 
   // ── Overview ──────────────────────────────────
@@ -288,6 +297,12 @@
     btnFullscreen.addEventListener('click', toggleFullscreen);
     btnCloseOverview.addEventListener('click', closeOverview);
     if (btnHelp) btnHelp.addEventListener('click', openHelp);
+    if (btnAiSkool) {
+      btnAiSkool.addEventListener('click', () => {
+        const idx = YCI_SLIDES.findIndex(s => s.id === 'ai-skool-numbers');
+        if (idx !== -1) goToSlide(idx);
+      });
+    }
     if (btnCloseHelp) btnCloseHelp.addEventListener('click', closeHelp);
     if (helpModal) helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelp(); });
 
